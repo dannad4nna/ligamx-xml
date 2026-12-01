@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE liga SYSTEM "../dtd/resultados.dtd">
+<liga nombre="Liga MX" temporada="Apertura 2026">
+  <jornada numero="12">
+
+    <!-- Partido de referencia (válido): sirve de base para el ID duplicado -->
+    <partido id="P001" fecha="2026-09-27" estado="finalizado">
+      <equipoLocal nombre="Equipo A"/>
+      <equipoVisitante nombre="Equipo B"/>
+      <marcador local="2" visitante="1"/>
+    </partido>
+
+    <!-- Prueba 1: falta equipoVisitante -->
+    <partido id="P002" fecha="2026-09-27" estado="finalizado">
+      <equipoLocal nombre="Equipo C"/>
+      <marcador local="1" visitante="0"/>
+    </partido>
+
+    <!-- Prueba 2: dos equipoLocal -->
+    <partido id="P003" fecha="2026-09-27" estado="finalizado">
+      <equipoLocal nombre="Equipo E"/>
+      <equipoLocal nombre="Equipo X"/>
+      <equipoVisitante nombre="Equipo F"/>
+      <marcador local="0" visitante="0"/>
+    </partido>
+
+    <!-- Prueba 3: orden incorrecto (marcador antes de los equipos) -->
+    <partido id="P004" fecha="2026-09-27" estado="finalizado">
+      <marcador local="3" visitante="2"/>
+      <equipoLocal nombre="Equipo G"/>
+      <equipoVisitante nombre="Equipo H"/>
+    </partido>
+
+    <!-- Prueba 4: falta atributo obligatorio (estado) -->
+    <partido id="P005" fecha="2026-09-27">
+      <equipoLocal nombre="Equipo I"/>
+      <equipoVisitante nombre="Equipo J"/>
+      <marcador local="1" visitante="1"/>
+    </partido>
+
+    <!-- Prueba 5: ID duplicado (P001 ya existe) -->
+    <partido id="P001" fecha="2026-09-27" estado="finalizado">
+      <equipoLocal nombre="Equipo K"/>
+      <equipoVisitante nombre="Equipo L"/>
+      <marcador local="2" visitante="2"/>
+    </partido>
+
+    <!-- Prueba 6: elemento no declarado en el DTD -->
+    <partido id="P007" fecha="2026-09-27" estado="finalizado">
+      <equipoLocal nombre="Equipo M"/>
+      <equipoVisitante nombre="Equipo N"/>
+      <marcador local="0" visitante="1"/>
+      <arbitro>Árbitro Ejemplo</arbitro>
+    </partido>
+
+  </jornada>
+</liga>
